@@ -8,7 +8,7 @@ import { SideLabels } from './SideLabels'
 
 /** Timing constants (ms). */
 const ISI = 250 // blank interval after a correct response (Greenwald et al., 1998)
-const ERROR_FEEDBACK = 550 // how long the red ✕ stays before moving on
+const ERROR_FEEDBACK = 400 // how long the red ✕ stays before moving on
 
 const KEYS: Record<string, Side> = { a: 'left', A: 'left', ArrowLeft: 'left', l: 'right', L: 'right', ArrowRight: 'right' }
 

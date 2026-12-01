@@ -40,7 +40,8 @@ export function SwipeCard({ children, onCommit, onDrag, outcome, enabled, reduce
         el.style.opacity = '0'
       } else {
         const dir = outcome.side === 'left' ? -1 : 1
-        el.style.transition = 'transform 0.2s cubic-bezier(.4,0,.8,.4), opacity 0.2s ease'
+        // ease-out: the card starts moving on the very next frame, so the answer feels instant
+        el.style.transition = 'transform 0.16s cubic-bezier(.15,.85,.35,1), opacity 0.16s ease-out'
         el.style.transform = `translateX(${dir * 70}vw) rotate(${dir * 18}deg)`
         el.style.opacity = '0'
       }

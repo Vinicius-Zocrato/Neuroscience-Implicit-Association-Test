@@ -53,7 +53,9 @@ export function ResultsPage({ test, session, score, previous, onRetake, onHome, 
     <div className="iat-page iat-page--narrow">
       <header className="iat-topbar">
         <Brand onClick={onHome} />
-        <span className="iat-eyebrow">{test.title} · Result</span>
+        <button className="iat-btn iat-btn--link iat-back" onClick={onHome}>
+          ← All tests
+        </button>
       </header>
 
       <section className="iat-result-hero">
