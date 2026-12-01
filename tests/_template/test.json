@@ -1,0 +1,48 @@
+{
+  "$schema": "../test.schema.json",
+  "title": "My new IAT",
+  "subtitle": "Group A vs Group B · Good vs Bad",
+  "summary": "One or two sentences shown on the home page card.",
+  "order": 10,
+
+  "targets": [
+    {
+      "label": "Group A",
+      "items": [
+        "Plain text is the simplest item",
+        { "emoji": "🧑", "alt": "Person" },
+        { "image": "images/group-a-1.png", "alt": "Photo of a person from group A" }
+      ]
+    },
+    {
+      "label": "Group B",
+      "items": ["Word 1", "Word 2", "Word 3"]
+    }
+  ],
+
+  "attributes": [
+    { "label": "Good", "items": ["Joy", "Love", "Peace"] },
+    { "label": "Bad", "items": ["Agony", "Filth", "Death"] }
+  ],
+
+  "bias": {
+    "favoredTarget": "Group B",
+    "description": [
+      "Paragraphs shown on the introduction page: which bias is commonly found, and why."
+    ],
+    "caveats": [
+      "Optional: things specific to this test that make the result debatable."
+    ]
+  },
+
+  "reference": {
+    "mean": 0.3,
+    "sd": 0.4,
+    "n": 1000,
+    "source": "Optional. Remove this whole block if no published average exists.",
+    "note": "How comparable the reference sample is."
+  },
+
+  "blocks": { "practice": 5, "targets": 15, "attributes": 15, "combined": 25, "reversed": 20 },
+  "counterbalance": true
+}

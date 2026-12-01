@@ -1,0 +1,50 @@
+{
+  "$schema": "../test.schema.json",
+  "title": "Muslim IAT",
+  "subtitle": "Muslims vs Other people · Good vs Bad",
+  "summary": "Sorts Arab-Muslim first names and other foreign first names together with pleasant and unpleasant words.",
+  "order": 3,
+
+  "targets": [
+    {
+      "label": "Muslims",
+      "items": ["Hakim", "Sharif", "Yousef", "Wahib", "Akbar", "Muhsin", "Salim", "Karim"]
+    },
+    {
+      "label": "Other people",
+      "items": ["Ernesto", "Matthias", "Maarten", "Philippe", "Guillaume", "Benoit", "Marcelo", "Lars"]
+    }
+  ],
+
+  "attributes": [
+    {
+      "label": "Good",
+      "items": ["Happiness", "Diamond", "Joy", "Love", "Peace", "Laughter", "Rainbow", "Wonderful"]
+    },
+    {
+      "label": "Bad",
+      "items": ["Death", "Filth", "Agony", "Poison", "Hatred", "Disaster", "Vomit", "Terrible"]
+    }
+  ],
+
+  "bias": {
+    "favoredTarget": "Other people",
+    "description": [
+      "Since 11 September 2001, Muslims, and Arab Muslims in particular, have often been linked to terrorism, violence and threat in news and entertainment media in many countries.",
+      "To make this a conservative test, the contrast group is not the participant's own group. It is 'other people' with foreign names (French, Dutch, Spanish and so on) that are equally unfamiliar. Even so, on Project Implicit other people's names were implicitly preferred over Arab-Muslim names on average (mean D = 0.14). About 50% showed this pattern and 25% showed the reverse.",
+      "Unusually, people's self-reported preference for other people was stronger than their implicit preference. The bias was also larger among men, older people and political conservatives (Nosek et al., 2007)."
+    ],
+    "caveats": [
+      "The two sets of names also differ in language of origin and familiarity. Depending on where you live, Arabic names may be more or less familiar than the European ones, and familiarity alone changes sorting speed.",
+      "'Muslim' is a religious category, but names mainly signal ethnicity and region. This test probably mixes attitudes about Arabs, Muslims and foreigners in general."
+    ]
+  },
+
+  "reference": {
+    "mean": 0.14,
+    "sd": 0.42,
+    "n": 77254,
+    "source": "Nosek et al. (2007), European Review of Social Psychology, 18, 36–88. Table 2, Arab-Muslim attitude.",
+    "note": "Project Implicit visitors 2001–2006, mostly from the United States, who took a longer 7-block version with a different set of names. Treat the comparison as a rough guide."
+  }
+}

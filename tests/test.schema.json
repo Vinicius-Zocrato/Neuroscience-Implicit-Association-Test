@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "IAT test definition",
+  "description": "One folder per test: tests/<id>/test.json, with optional images in tests/<id>/images/.",
+  "type": "object",
+  "required": ["title", "targets", "attributes", "bias"],
+  "definitions": {
+    "item": {
+      "oneOf": [
+        { "type": "string", "description": "A word or name shown as text." },
+        { "type": "object", "required": ["text"], "properties": { "text": { "type": "string" } }, "additionalProperties": false },
+        {
+          "type": "object",
+          "required": ["emoji"],
+          "properties": { "emoji": { "type": "string" }, "alt": { "type": "string" } },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["image"],
+          "properties": {
+            "image": { "type": "string", "description": "\"images/file.png\" (this test's folder), \"/images/file.png\" (top-level images folder) or an https:// URL." },
+            "alt": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "category": {
+      "type": "object",
+      "required": ["label", "items"],
+      "properties": {
+        "label": { "type": "string" },
+        "items": { "type": "array", "minItems": 2, "items": { "$ref": "#/definitions/item" } }
+      },
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "type": "string" },
+    "subtitle": { "type": "string" },
+    "summary": { "type": "string" },
+    "tag": { "type": "string", "description": "Short badge on the home page card." },
+    "order": { "type": "number", "description": "Position on the home page (lower first)." },
+    "targets": {
+      "description": "The two social categories. targets[0] is shown on the left in block 1 (unless counterbalancing swaps it).",
+      "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/definitions/category" }
+    },
+    "attributes": {
+      "description": "The two evaluative categories. attributes[0] (e.g. Good) is always on the left.",
+      "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/definitions/category" }
+    },
+    "bias": {
+      "type": "object",
+      "required": ["favoredTarget"],
+      "properties": {
+        "favoredTarget": { "type": "string", "description": "Label of the target commonly associated with attributes[0]. Defines the 'congruent' pairing; a positive D means this association." },
+        "description": { "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }] },
+        "caveats": { "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }] }
+      },
+      "additionalProperties": false
+    },
+    "reference": {
+      "type": "object",
+      "required": ["mean", "sd", "source"],
+      "properties": {
+        "mean": { "type": "number" },
+        "sd": { "type": "number", "exclusiveMinimum": 0 },
+        "n": { "type": "number" },
+        "source": { "type": "string" },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "blocks": {
+      "type": "object",
+      "properties": {
+        "practice": { "type": "integer", "minimum": 0, "description": "First N trials of every block are practice (not scored). Default 5." },
+        "targets": { "type": "integer", "description": "Block 1 length. Default 15." },
+        "attributes": { "type": "integer", "description": "Block 2 length. Default 15." },
+        "combined": { "type": "integer", "description": "Blocks 3 and 5 length. Default 25." },
+        "reversed": { "type": "integer", "description": "Block 4 length. Default 20." }
+      },
+      "additionalProperties": false
+    },
+    "counterbalance": { "type": "boolean", "description": "Randomly swap which pairing comes first. Default true." }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,18 @@
+/* Page-level reset for the standalone site only. The IAT module itself is scoped under .iat. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #f5f2ec;
+}
+
+@media (prefers-color-scheme: dark) {
+  html,
+  body {
+    background: #121119;
+  }
+}
+
+:root {
+  color-scheme: light dark;
+}

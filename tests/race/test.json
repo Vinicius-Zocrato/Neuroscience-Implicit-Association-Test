@@ -1,0 +1,51 @@
+{
+  "$schema": "../test.schema.json",
+  "title": "Race IAT",
+  "subtitle": "Black people vs White people · Good vs Bad",
+  "summary": "The classic IAT. Sorts typically Black and typically White first names together with pleasant and unpleasant words.",
+  "tag": "Classic",
+  "order": 1,
+
+  "targets": [
+    {
+      "label": "Black people",
+      "items": ["Jamal", "Darnell", "Tyrone", "Leroy", "Lakisha", "Tamika", "Keisha", "Latoya"]
+    },
+    {
+      "label": "White people",
+      "items": ["Greg", "Brad", "Todd", "Neil", "Emily", "Meredith", "Allison", "Katie"]
+    }
+  ],
+
+  "attributes": [
+    {
+      "label": "Good",
+      "items": ["Happiness", "Diamond", "Joy", "Love", "Peace", "Laughter", "Rainbow", "Wonderful"]
+    },
+    {
+      "label": "Bad",
+      "items": ["Death", "Filth", "Agony", "Poison", "Hatred", "Disaster", "Vomit", "Terrible"]
+    }
+  ],
+
+  "bias": {
+    "favoredTarget": "White people",
+    "description": [
+      "Across many countries, Black people are the target of persistent negative stereotypes (about danger, crime or poverty), while White people are over-represented in positive roles in media, history books and positions of power.",
+      "On Project Implicit, the race IAT has been taken more than 700,000 times. On average people sort faster when White is paired with Good and Black with Bad than the other way round (mean D = 0.37). Across the three race-related IATs, about 68% of test takers showed this pattern and 14% showed the reverse.",
+      "The effect is not only in-group favouritism. White, Asian, Hispanic and multiracial test takers all showed a pro-White association on average. Black test takers were the only group with no preference on average (Nosek et al., 2007)."
+    ],
+    "caveats": [
+      "The names used here (for example Jamal or Emily) are recognisably Black or White mainly to people familiar with the United States. Outside the US, some participants may not know which category a name belongs to, which slows sorting for reasons unrelated to attitudes. Face images avoid this problem; you can add them in tests/race/images/.",
+      "Names differ in familiarity as well as race. Less familiar names are harder to process, which can make them seem 'Bad' on this test even without any racial attitude."
+    ]
+  },
+
+  "reference": {
+    "mean": 0.37,
+    "sd": 0.43,
+    "n": 732881,
+    "source": "Nosek et al. (2007), European Review of Social Psychology, 18, 36–88. Table 2, race attitude.",
+    "note": "Project Implicit visitors 2000–2006, mostly from the United States, who took a longer 7-block version with different stimuli. Treat the comparison as a rough guide."
+  }
+}
